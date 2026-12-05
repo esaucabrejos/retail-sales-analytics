@@ -1,63 +1,28 @@
-**Retail Sales Analytics Dashboard**
+# Retail Sales Analytics Dashboard
 
-End-to-end data analytics pipeline that transforms raw transactional data into actionable business insights using Python, MySQL, and Tableau.
+[![Retail Sales Dashboard](Dashboard.png)](https://public.tableau.com/views/RetailSalesAnalytics_17965035291970/Dashboard1)
 
-**Overview**
+> **Interactive Dashboard:** [Click here to explore the live dashboard on Tableau Public](https://public.tableau.com/views/RetailSalesAnalytics_17965035291970/Dashboard1)
 
-This project simulates a retail sales environment across 3 stores, 6 relational tables, and hundreds of transactions. The goal is to demonstrate a complete analytics workflow — from data generation and relational modeling to SQL aggregation and interactive BI visualization.
+## Business Problem
+Retail managers operating across multiple locations often struggle to track real-time profit margins, identify underperforming product categories, and spot seasonal demand shifts when transaction data is fragmented.
 
-| Tool    | Purpose                        |
-|---------|-------------------------------|
-| Python  | Synthetic data generation      |
-| MySQL   | Relational database and modeling |
-| Tableau | Interactive dashboard & KPIs    |
+This end-to-end pipeline simulates a multi-store retail operation to centralize raw sales records into a relational database and surface actionable KPIs for inventory and pricing decisions.
 
-**Database Schema**
+## Key Business Insights and Recommendations
+* **Category Profitability:** Beverages, Dairy, and Groceries generate **44%** of total net profit (**$1.8M**), representing nearly half of all earnings. *Recommendation: Prioritize shelf space and negotiate supplier volume discounts for top-performing SKUs within these categories.*
+* **Product Concentration:** The Top 10 best-selling products account for **5%** of total revenue (**$8.4M**). *Recommendation: Implement automated reorder alerts for these core items to prevent stockouts.*
+* **Store & Seasonal Performance:** Monthly revenue peaks in **January** (**+26%** vs. monthly average), while performance across the 3 stores remains within a **1%** variance, indicating consistent regional execution.
 
-The simulated retail database includes the following main tables:
+## Architecture & Tech Stack
+* **Python (`seed_data.py`):** Generated realistic, relational synthetic datasets across 6 normalized tables (`stores`, `categories`, `suppliers`, `products`, `sales`, `sales_detail`).
+* **MySQL (`Retail_Database_script.sql`):** Designed the relational schema with primary/foreign key constraints and built pre-aggregated SQL views to optimize BI query performance.
+* **Tableau (`Dashboard.twbx`):** Built an executive dashboard tracking Total Revenue, Net Profit, Profit Margin, monthly trends, and category breakdowns.
 
-    stores –> store locations
-    categories –> product categories
-    suppliers –> supplier information
-    products –> product catalog
-    sales –> sales transactions
-    sales_detail –> individual items sold per transaction
+## How to Run Locally
+1. **Database Setup:** Execute `Retail_Database_script.sql` in MySQL Workbench to build the 6-table schema and analytical views.
+2. **Data Seeding:** Run `python seed_data.py` to populate the database with transactional records.
+3. **BI Exploration:** Open `Dashboard.twbx` in Tableau Desktop or explore the [live web version on Tableau Public](https://public.tableau.com/views/RetailSalesAnalytics_17965035291970/Dashboard1).
 
-**Dashboard**
-
-The Tableau dashboard covers the following metrics:
-
-**KPIs**
-
-    Total Revenue
-    Total Profit
-    Profit Margin
-**Trends**
-
-    Revenue by Month
-**Comparisons**
-
-    Revenue by Store
-    Profit by Category
-    Units Sold by Category
-**Product Analysis**
-
-    Top 10 Best-Selling Products
-
-**Key Insights**
-Some insights obtained from the simulated data include:
-
-    Beverage products generate the highest revenue and profit across all stores.
-    Sales performance across the three stores is relatively balanced.
-    Seasonal patterns appear in the monthly revenue trend.
-    A small group of products contributes significantly to total revenue.
-
-**How to Run**
-
-1. Database setup - Run *Retail_Database_script.sql* in MySQL Workbench to create the schema and load the analytical view.
-2. Data generation - Execute *seed_data.py* to populate the database with synthetic retail data.
-3. Visualization - Open *Dashboard.twbx* in Tableau Desktop to explore the interactive dashboard.
-
-**Author**
-
-Esau Cabrejos
+---
+**Author:** Esau Cabrejos | Data Analyst
